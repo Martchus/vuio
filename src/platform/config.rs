@@ -95,6 +95,8 @@ impl PlatformConfig {
     fn for_linux() -> Self {
         // Use executable-relative paths for native versions
         let exe_dir = Self::get_executable_directory();
+        let runtime_dir = dirs::runtime_dir().unwrap_or_else(|| exe_dir.clone());
+        let config_home = dirs::config_dir().unwrap_or_else(|| exe_dir.clone());
         
         let mut metadata = HashMap::new();
         metadata.insert("platform".to_string(), "linux".to_string());
@@ -105,10 +107,10 @@ impl PlatformConfig {
         Self {
             os_type: OsType::Linux,
             default_media_dir: Self::get_linux_default_media_dir(),
-            config_dir: exe_dir.join("config"),
-            log_dir: exe_dir.join("config").join("logs"),
-            cache_dir: exe_dir.join("config").join("cache"),
-            database_dir: exe_dir.join("config").join("database"),
+            config_dir: config_home.join("vuio").join("config"),
+            log_dir: runtime_dir.join("vuio").join("logs"),
+            cache_dir: runtime_dir.join("vuio").join("cache"),
+            database_dir: runtime_dir.join("vuio").join("database"),
             preferred_ports: vec![8080, 8081, 8082, 9090, 9091, 8000, 8001],
             metadata,
         }
